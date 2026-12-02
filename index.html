@@ -1,0 +1,169 @@
+<title>Fortaleza ao Rio de moto</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: placa de rodovia no topo, depois a estrada como linha do tempo, cotas em quadro de sinalização */
+:root{
+  --bg:#F3F4F1; --fg:#1C201E; --muted:#5B635F; --line:#D6DAD5;
+  --sign:#0F5B3A; --on-sign:#FFFFFF; --stripe:#E9B008; --card:#FFFFFF;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow","Segoe UI",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141716; --fg:#E8EBE8; --muted:#9BA39E; --line:#2C312E;
+  --sign:#11683F; --on-sign:#FFFFFF; --stripe:#F2BE1A; --card:#1C201E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141716; --fg:#E8EBE8; --muted:#9BA39E; --line:#2C312E;
+  --sign:#11683F; --on-sign:#FFFFFF; --stripe:#F2BE1A; --card:#1C201E; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--body)}
+.wrap{max-width:880px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:48px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:2rem;text-transform:uppercase;letter-spacing:.02em}
+p{margin:0;max-width:65ch}
+.sign{background:var(--sign);color:var(--on-sign);border-radius:10px;padding:28px 28px 24px;border:3px solid var(--on-sign);outline:3px solid var(--sign);display:flex;flex-direction:column;gap:14px}
+.sign .br{align-self:flex-start;font-family:var(--display);font-weight:800;font-size:.95rem;letter-spacing:.08em;border:2px solid var(--on-sign);border-radius:6px 6px 14px 14px;padding:2px 10px}
+.sign h1{font-size:clamp(2.6rem,9vw,4.6rem);font-weight:800;text-transform:uppercase}
+.sign .sub{font-size:1.15rem;opacity:.92}
+.sign .meta{display:flex;flex-wrap:wrap;gap:8px 24px;font-family:var(--mono);font-size:.85rem;opacity:.95}
+.section{display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.road{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding-top:26px}
+.road::before{content:"";position:absolute;left:0;right:0;top:9px;height:6px;background:var(--fg);border-radius:3px}
+.road::after{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:repeating-linear-gradient(90deg,var(--stripe) 0 18px,transparent 18px 32px)}
+.stop{display:flex;flex-direction:column;gap:2px;min-width:0}
+.stop b{font-family:var(--display);font-size:1.6rem;font-weight:800}
+.stop span{font-size:.85rem;color:var(--muted)}
+.stop .km{font-family:var(--mono);font-size:.8rem;color:var(--fg)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.fact{border-top:3px solid var(--sign);padding-top:10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.fact b{font-family:var(--display);font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums}
+.fact span{color:var(--muted);font-size:.92rem}
+.tbd{display:inline-block;font-family:var(--mono);font-size:.8rem;font-weight:500;color:var(--muted);border:1px dashed var(--muted);border-radius:4px;padding:0 6px;vertical-align:middle}
+ul.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+ul.list li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start}
+ul.list li::before{content:"";width:10px;height:10px;margin-top:8px;background:var(--stripe);transform:rotate(45deg)}
+.quotas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.quota{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.quota.master{border:2px solid var(--sign)}
+.quota h3{font-size:1.6rem;text-transform:uppercase}
+.quota .vagas{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.quota .price{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-family:var(--display);font-size:1.3rem;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;counter-reset:s}
+.step{display:flex;flex-direction:column;gap:6px;counter-increment:s}
+.step::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:1.1rem;width:30px;height:30px;display:grid;place-items:center;background:var(--sign);color:var(--on-sign);border-radius:50%}
+.note{font-size:.9rem;color:var(--muted)}
+.contact{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--stripe);border-radius:0;padding:22px;display:flex;flex-direction:column;gap:8px}
+.contact b{font-family:var(--display);font-size:1.8rem}
+a{color:var(--sign)}
+@media (max-width:560px){.road{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.stop b{font-size:1.25rem}.stop span{display:none}}
+</style>
+
+<div class="wrap">
+
+  <header class="sign">
+    <span class="br">BR-116</span>
+    <h1>Fortaleza ao Rio de moto</h1>
+    <p class="sub">A vida real do motoboy na estrada. Uma série do @caffvlog, de ponta a ponta do Brasil em cima da moto.</p>
+    <div class="meta"><span>saída 14 dez 2026</span><span>cerca de 2.800 km</span><span>proposta de patrocínio</span></div>
+  </header>
+
+  <section class="section">
+    <span class="eyebrow">A série</span>
+    <h2>Uma moto, a estrada e o Rio, tudo mostrado</h2>
+    <p>O Marlon, motoboy de aplicativo e criador do @caffvlog, sai de Fortaleza rumo ao Rio de Janeiro na própria moto e mostra tudo: a estrada, os perrengues, os custos, as paradas e a temporada trabalhando como motoboy no Rio até janeiro. Conteúdo real, com o humor que é a marca do canal.</p>
+    <div class="road" aria-label="Trajeto previsto pela BR-116">
+      <div class="stop"><b>CE</b><span>Fortaleza</span><span class="km">km 0</span></div>
+      <div class="stop"><b>PE</b><span>Sertão</span></div>
+      <div class="stop"><b>BA</b><span>Bahia</span></div>
+      <div class="stop"><b>MG</b><span>Minas</span></div>
+      <div class="stop"><b>RJ</b><span>Rio de Janeiro</span><span class="km">~2.800</span></div>
+    </div>
+    <p class="note">Trajeto previsto pela BR-116; paradas definidas na estrada.</p>
+  </section>
+
+  <section class="section">
+    <span class="eyebrow">Quem pilota</span>
+    <h2>Marlon Araujo Caff</h2>
+    <div class="facts">
+      <div class="fact"><b>59,5 mil</b><span>seguidores no Instagram, perfil verificado</span></div>
+      <div class="fact"><b>341</b><span>publicações sobre a vida de quem roda de moto</span></div>
+      <div class="fact"><b>21,9 mi</b><span>visualizações em 30 dias (10/10 a 08/11/2026)</span></div>
+      <div class="fact"><b>10,5 mi</b><span>pessoas diferentes alcançadas no mesmo período</span></div>
+      <div class="fact"><b>+26 mil</b><span>novos seguidores em 30 dias (+80%)</span></div>
+      <div class="fact"><b>5,7 mi</b><span>visualizações no Reels mais visto (outros com 4,3 mi e 3 mi)</span></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>71%</b><span>homens</span></div>
+      <div class="fact"><b>64%</b><span>entre 25 e 44 anos (43% de 25 a 34)</span></div>
+      <div class="fact"><b>22%</b><span>em Fortaleza e Caucaia; 97% no Brasil</span></div>
+      <div class="fact"><b>Sex e sáb</b><span>18h à meia-noite, quando o público está mais ativo</span></div>
+    </div>
+    <p class="note">Dados do painel profissional do Instagram, 30 dias de 10/10 a 08/11/2026.</p>
+    <p>Motovlog, humor e dicas para quem vive de moto. Também no YouTube em <b>@marloncafecomuber</b>.</p>
+  </section>
+
+  <section class="section">
+    <span class="eyebrow">Por que patrocinar</span>
+    <h2>O produto vai para a estrada de verdade</h2>
+    <ul class="list">
+      <li><span>Público que vive em cima da moto e compra o que ela precisa: equipamento, pneu, óleo, peça, baú, suporte de celular, seguro e manutenção.</span></li>
+      <li><span>Dias seguidos de estrada e depois a rotina no Rio, com uso real na frente da câmera. O produto é testado, não só mostrado.</span></li>
+      <li><span>Uma série com começo, meio e fim: quem acompanha volta todo dia, e a marca aparece em todos os episódios.</span></li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <span class="eyebrow">Entregas</span>
+    <h2>O que a marca recebe</h2>
+    <ul class="list">
+      <li><span>Reels da série, com a marca integrada de forma natural ao uso na estrada (2 na cota Apoio, todos na Master).</span></li>
+      <li><span>Stories todos os dias da viagem, com a marca marcada.</span></li>
+      <li><span>Menção na abertura e no fechamento da série; logo ou adesivo na moto e no equipamento, quando fizer sentido.</span></li>
+      <li><span>Depois da chegada: um Reels de resumo e um relatório com alcance, visualizações e engajamento de cada entrega.</span></li>
+    </ul>
+    <p class="note">Toda publicidade é identificada como parceria paga (#publi ou marcação de parceria do Instagram), conforme o Guia do Conar.</p>
+  </section>
+
+  <section class="section">
+    <span class="eyebrow">Cotas</span>
+    <h2>Escolha como entrar na viagem</h2>
+    <div class="quotas">
+      <div class="quota master">
+        <h3>Master</h3><span class="vagas">1 vaga</span>
+        <p>Nome na série ("Fortaleza ao Rio, apresentado por sua marca"), todas as entregas e exclusividade no segmento durante a viagem.</p>
+        <span class="price">R$ 3.500</span>
+      </div>
+      <div class="quota">
+        <h3>Apoio</h3><span class="vagas">até 3 vagas</span>
+        <p>2 Reels com a marca integrada e stories em 3 dias da viagem.</p>
+        <span class="price">R$ 1.500</span>
+      </div>
+      <div class="quota">
+        <h3>Permuta</h3><span class="vagas">aberta</span>
+        <p>Produto ou serviço para a viagem (pneu, revisão, equipamento, combustível, hospedagem) em troca de uso e menção no conteúdo.</p>
+        <span class="price">Equivalente ao produto</span>
+      </div>
+    </div>
+    <p class="note">Pagamento: 50% de sinal no fechamento e o restante na publicação. Uso das imagens por 30 dias incluso. Negociados à parte: impulsionar os vídeos como anúncio da marca (+50% ao mês), uso das imagens por mais tempo (+20% ao mês) e exclusividade fora do período da série.</p>
+  </section>
+
+  <section class="section">
+    <span class="eyebrow">Como funciona</span>
+    <h2>Do acordo à chegada</h2>
+    <div class="steps">
+      <div class="step"><b>Escolha</b><p>A marca escolhe a cota e alinha a forma de aparecer.</p></div>
+      <div class="step"><b>Contrato</b><p>Entregas, aprovação, pagamento com sinal antes da viagem, uso e exclusividade.</p></div>
+      <div class="step"><b>Estrada</b><p>Saída em 14 de dezembro, com stories todos os dias da estrada e da temporada no Rio.</p></div>
+      <div class="step"><b>Relatório</b><p>Números de cada entrega depois da chegada.</p></div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <span class="eyebrow">Parcerias</span>
+    <b>@caffvlog</b>
+    <p>Fale com o Marlon pelo direct do Instagram. As vagas fecham antes da saída em 14 de dezembro.</p>
+  </section>
+
+</div>
